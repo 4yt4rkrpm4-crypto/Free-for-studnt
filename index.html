@@ -57,13 +57,21 @@ button,input,textarea{font:inherit}button{cursor:pointer;color:inherit}.app{max-
 </section>
 <section class="panel" id="aiCommandPanel">
  <div class="panelhead"><h3>🤖 AI Command Center</h3><span class="muted">واجهة أوامر أولية</span></div>
- <p class="note">اكتب التعديل الذي تريده بلغة طبيعية. حالياً يحفظ الاستوديو الأمر محلياً فقط؛ تنفيذ الأوامر آلياً يحتاج ربط محرك ذكاء اصطناعي وخدمة تنفيذ، ولم يتم ربطهما بعد.</p>
- <textarea id="aiCommand" class="field" style="min-height:110px;direction:rtl;text-align:right" placeholder="مثال: غيّر لون الزر الرئيسي إلى البنفسجي، ولا تعدّل أي عنصر آخر..."></textarea>
+ <p class="note">اكتب طلبك هنا. بعد نشر Worker وإدخال رابطه ومفتاح الوصول، سيستطيع الاستوديو إرسال محادثتك إلى محرك الذكاء الاصطناعي. حالياً الردود نصية فقط؛ تعديل ملفات المشروع تلقائياً سيأتي في مرحلة لاحقة بعد الاختبار.</p>
+ <label class="note" for="workerUrl">رابط Cloudflare Worker</label>
+ <input id="workerUrl" class="field" type="url" placeholder="https://f16-studio-ai.اسمك.workers.dev" autocomplete="url">
+ <label class="note" for="workerKey">مفتاح الوصول (Secret)</label>
+ <input id="workerKey" class="field" type="password" placeholder="أدخل مفتاح الوصول الذي أنشأته في Cloudflare" autocomplete="off">
+ <p class="note">مفتاح الوصول يبقى في ذاكرة الصفحة الحالية فقط ولا يُحفظ في ملفات المشروع أو GitHub. ستحتاج إدخاله مجدداً بعد إعادة تحميل الصفحة.</p>
+ <textarea id="aiCommand" class="field" style="min-height:110px;direction:rtl;text-align:right" placeholder="مثال: أريد إضافة صفحة تسجيل دخول بتصميم احترافي..."></textarea>
  <div class="row" style="margin-top:9px">
-  <button class="btn primary" id="saveAiCommand">حفظ الأمر</button>
+  <button class="btn primary" id="sendAiCommand">إرسال إلى AI</button>
+  <button class="btn" id="testAiConnection">اختبار الاتصال</button>
+  <button class="btn" id="saveAiCommand">حفظ الأمر</button>
   <button class="btn" id="clearAiCommand">مسح</button>
  </div>
- <p class="note" id="aiCommandStatus" aria-live="polite">لم يُحفظ أمر بعد.</p>
+ <pre id="aiReply" class="field" style="white-space:pre-wrap;min-height:70px;direction:rtl;text-align:right" aria-live="polite">سيظهر رد الذكاء الاصطناعي هنا.</pre>
+ <p class="note" id="aiCommandStatus" aria-live="polite">لم يتم الاتصال بعد.</p>
 </section>
 <section class="panel">
  <h3>📦 مركز التصدير</h3>
@@ -86,7 +94,12 @@ function create(){let name=prompt('اكتب اسم المشروع:','مشروع�
 function save(){let p=projects.find(x=>x.id===active);if(!p){toast('أنشئ مشروعاً أولاً');return}p.code=$('code').value;p.updated=Date.now();persist();render();toast('تم حفظ المشروع')}
 function run(){let code=$('code').value;if(!code.trim()){toast('اكتب كوداً أولاً');return}$('preview').srcdoc=code;document.querySelector('[data-tab="preview"]').click()}
 function download(){let code=$('code').value;if(!code.trim()){toast('لا يوجد كود للتصدير');return}let blob=new Blob([code],{type:'text/html;charset=utf-8'});let url=URL.createObjectURL(blob);let a=document.createElement('a');a.href=url;a.download=((projects.find(x=>x.id===active)||{}).name||'f16-app').replace(/[^\\w\\u0600-\\u06FF-]/g,'_')+'.html';document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),1000);toast('تم تجهيز ملف HTML')}
-$('saveAiCommand').onclick=()=>{try{localStorage.setItem('f16_ai_command',$('aiCommand').value);$('aiCommandStatus').textContent='تم حفظ الأمر محلياً. لم يتم تنفيذه آلياً.';toast('تم حفظ الأمر')}catch(e){$('aiCommandStatus').textContent='تعذّر حفظ الأمر في هذا المتصفح'}};
+let aiAccessKey='';
+$('workerKey').addEventListener('input',()=>{aiAccessKey=$('workerKey').value.trim()});
+function workerEndpoint(){let value=$('workerUrl').value.trim().replace(/\\/$/,'');if(!/^https:\\/\\/[a-z0-9.-]+\\.workers\\.dev$/i.test(value))throw new Error('أدخل رابط Worker صحيحاً ينتهي بـ workers.dev');return value}
+$('testAiConnection').onclick=async()=>{try{const base=workerEndpoint();$('aiCommandStatus').textContent='جارٍ اختبار الاتصال...';const response=await fetch(base+'/health');const data=await response.json();if(!response.ok||!data.ok)throw new Error('لم ينجح فحص الخادم');$('aiCommandStatus').textContent=data.ready?'الخادم يعمل. أدخل مفتاح الوصول ثم جرّب الإرسال.':'الخادم موجود لكن إعداداته غير مكتملة.'}catch(e){$('aiCommandStatus').textContent='فشل الاتصال: '+e.message}};
+$('sendAiCommand').onclick=async()=>{const prompt=$('aiCommand').value.trim();if(!prompt){$('aiCommandStatus').textContent='اكتب طلبك أولاً.';return}try{const base=workerEndpoint();if(!aiAccessKey){$('aiCommandStatus').textContent='أدخل مفتاح الوصول أولاً.';return}$('sendAiCommand').disabled=true;$('aiCommandStatus').textContent='جارٍ إرسال الطلب...';$('aiReply').textContent='يفكر المساعد...';const response=await fetch(base+'/api/chat',{method:'POST',headers:{'Content-Type':'application/json','Authorization':'Bearer '+aiAccessKey},body:JSON.stringify({messages:[{role:'user',content:prompt}]})});const data=await response.json();if(!response.ok)throw new Error(data.error||('HTTP '+response.status));$('aiReply').textContent=data.reply||'وصل رد فارغ.';$('aiCommandStatus').textContent='تم استلام الرد من '+(data.model||'محرك الذكاء الاصطناعي')+'.'}catch(e){$('aiCommandStatus').textContent='تعذّر الإرسال: '+e.message;$('aiReply').textContent=''}finally{$('sendAiCommand').disabled=false}};
+$('saveAiCommand').onclick=()=>{try{localStorage.setItem('f16_ai_command',$('aiCommand').value);$('aiCommandStatus').textContent='تم حفظ نص الأمر محلياً.';toast('تم حفظ الأمر')}catch(e){$('aiCommandStatus').textContent='تعذّر حفظ الأمر في هذا المتصفح'}};
 $('clearAiCommand').onclick=()=>{$('aiCommand').value='';try{localStorage.removeItem('f16_ai_command')}catch(e){}$('aiCommandStatus').textContent='تم مسح الأمر المحفوظ'};
 try{$('aiCommand').value=localStorage.getItem('f16_ai_command')||''}catch(e){}
 $('newProject').onclick=create;$('save').onclick=save;$('run').onclick=run;$('download').onclick=download;$('export').onclick=download;
