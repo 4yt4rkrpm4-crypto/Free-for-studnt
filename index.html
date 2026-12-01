@@ -55,6 +55,16 @@ button,input,textarea{font:inherit}button{cursor:pointer;color:inherit}.app{max-
   <p class="note">المعاينة تعمل داخل إطار معزول. لا تمنح كود المشاريع صلاحيات الوصول إلى ملفات جهازك.</p>
  </div>
 </section>
+<section class="panel" id="aiCommandPanel">
+ <div class="panelhead"><h3>🤖 AI Command Center</h3><span class="muted">واجهة أوامر أولية</span></div>
+ <p class="note">اكتب التعديل الذي تريده بلغة طبيعية. حالياً يحفظ الاستوديو الأمر محلياً فقط؛ تنفيذ الأوامر آلياً يحتاج ربط محرك ذكاء اصطناعي وخدمة تنفيذ، ولم يتم ربطهما بعد.</p>
+ <textarea id="aiCommand" class="field" style="min-height:110px;direction:rtl;text-align:right" placeholder="مثال: غيّر لون الزر الرئيسي إلى البنفسجي، ولا تعدّل أي عنصر آخر..."></textarea>
+ <div class="row" style="margin-top:9px">
+  <button class="btn primary" id="saveAiCommand">حفظ الأمر</button>
+  <button class="btn" id="clearAiCommand">مسح</button>
+ </div>
+ <p class="note" id="aiCommandStatus" aria-live="polite">لم يُحفظ أمر بعد.</p>
+</section>
 <section class="panel">
  <h3>📦 مركز التصدير</h3>
  <p class="note">حالياً يمكنك تصدير مشروعك كملف HTML مستقل. تجهيز APK وIPA يحتاج مراحل بناء وتوقيع إضافية سنضيفها بعد اختبار بيئة العمل.</p>
@@ -76,6 +86,9 @@ function create(){let name=prompt('اكتب اسم المشروع:','مشروع�
 function save(){let p=projects.find(x=>x.id===active);if(!p){toast('أنشئ مشروعاً أولاً');return}p.code=$('code').value;p.updated=Date.now();persist();render();toast('تم حفظ المشروع')}
 function run(){let code=$('code').value;if(!code.trim()){toast('اكتب كوداً أولاً');return}$('preview').srcdoc=code;document.querySelector('[data-tab="preview"]').click()}
 function download(){let code=$('code').value;if(!code.trim()){toast('لا يوجد كود للتصدير');return}let blob=new Blob([code],{type:'text/html;charset=utf-8'});let url=URL.createObjectURL(blob);let a=document.createElement('a');a.href=url;a.download=((projects.find(x=>x.id===active)||{}).name||'f16-app').replace(/[^\w\u0600-\u06FF-]/g,'_')+'.html';document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),1000);toast('تم تجهيز ملف HTML')}
+$('saveAiCommand').onclick=()=>{try{localStorage.setItem('f16_ai_command',$('aiCommand').value);$('aiCommandStatus').textContent='تم حفظ الأمر محلياً. لم يتم تنفيذه آلياً.';toast('تم حفظ الأمر')}catch(e){$('aiCommandStatus').textContent='تعذّر حفظ الأمر في هذا المتصفح'}};
+$('clearAiCommand').onclick=()=>{$('aiCommand').value='';try{localStorage.removeItem('f16_ai_command')}catch(e){}$('aiCommandStatus').textContent='تم مسح الأمر المحفوظ'};
+try{$('aiCommand').value=localStorage.getItem('f16_ai_command')||''}catch(e){}
 $('newProject').onclick=create;$('save').onclick=save;$('run').onclick=run;$('download').onclick=download;$('export').onclick=download;
 document.querySelectorAll('.tab').forEach(t=>t.onclick=()=>{document.querySelectorAll('.tab').forEach(x=>x.classList.toggle('active',x===t));$('editorPane').classList.toggle('hidden',t.dataset.tab!=='editor');$('previewPane').classList.toggle('hidden',t.dataset.tab!=='preview')});
 $('code').addEventListener('input',()=>{let p=projects.find(x=>x.id===active);if(p){p.code=$('code').value;p.updated=Date.now();persist();render()}});
