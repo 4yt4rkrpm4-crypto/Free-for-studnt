@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#100d18">
+<title>F16 App Studio</title>
+<style>
+:root{color-scheme:dark;--bg:#0c0a11;--panel:#17131f;--panel2:#201a2b;--line:#34283f;--txt:#f6f0fb;--muted:#a99bb5;--pink:#f044a5;--purple:#9b6cff;--green:#4bd49b}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 85% 0%,#32163b 0,transparent 38%),var(--bg);color:var(--txt);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;min-height:100vh}
+button,input,textarea{font:inherit}button{cursor:pointer;color:inherit}.app{max-width:1200px;margin:auto;padding:16px 14px 40px}.top{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px 2px 18px}.brand{display:flex;align-items:center;gap:11px}.logo{width:45px;height:45px;border-radius:15px;display:grid;place-items:center;background:linear-gradient(135deg,var(--pink),var(--purple));font-weight:900;font-size:19px;box-shadow:0 8px 30px #a52e8060}.brand h1{font-size:18px;margin:0}.brand small{display:block;color:var(--muted);font-size:11px;margin-top:4px}.status{font-size:11px;color:var(--green);border:1px solid #285c4a;padding:7px 10px;border-radius:30px}
+.hero{padding:22px;border:1px solid var(--line);border-radius:22px;background:linear-gradient(120deg,#211629,#15111d 70%);margin-bottom:14px}.eyebrow{color:#f28ac6;font-size:11px;letter-spacing:1px}.hero h2{font-size:25px;margin:8px 0}.hero p{color:var(--muted);font-size:13px;line-height:1.8;margin:0}.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:14px 0}.tile{background:var(--panel);border:1px solid var(--line);border-radius:17px;padding:15px;min-height:104px}.tile .ico{font-size:21px}.tile b{display:block;margin:9px 0 4px;font-size:13px}.tile small{color:var(--muted);font-size:11px;line-height:1.6}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:19px;padding:15px;margin-top:13px}.panelhead{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:12px}.panel h3{font-size:15px;margin:0}.muted{color:var(--muted);font-size:12px}.btn{border:1px solid var(--line);background:var(--panel2);border-radius:11px;padding:10px 13px;font-size:12px}.btn.primary{border:0;background:linear-gradient(100deg,#c9328a,#7950d9);font-weight:700}.btn:active{transform:scale(.98)}.row{display:flex;gap:8px;flex-wrap:wrap}.project{display:flex;align-items:center;justify-content:space-between;gap:10px;background:#211b2a;border:1px solid var(--line);border-radius:12px;padding:11px;margin-top:8px}.project strong{font-size:13px}.project small{display:block;color:var(--muted);font-size:10px;margin-top:4px}.field{width:100%;background:#0f0c15;color:var(--txt);border:1px solid var(--line);border-radius:11px;padding:11px;outline:none}.field:focus{border-color:var(--purple)}textarea.field{min-height:220px;direction:ltr;text-align:left;font-family:ui-monospace,monospace;font-size:12px;line-height:1.6;resize:vertical}.tabs{display:flex;gap:7px;overflow:auto;padding-bottom:4px}.tab{white-space:nowrap}.tab.active{background:#432044;border-color:#a63e8b;color:#ffc4e6}.preview{width:100%;height:340px;background:white;border:0;border-radius:12px}.hidden{display:none!important}.note{font-size:11px;color:var(--muted);line-height:1.8}.footer{text-align:center;color:#74687e;font-size:10px;padding:22px 0}.toast{position:fixed;bottom:18px;left:50%;transform:translateX(-50%);background:#272033;border:1px solid #59436b;padding:11px 16px;border-radius:30px;font-size:12px;box-shadow:0 10px 35px #0008;z-index:10}
+@media(min-width:760px){.app{padding:25px}.grid{grid-template-columns:repeat(4,1fr)}.workspace{display:grid;grid-template-columns:1fr 1fr;gap:12px}.workspace .panel{margin-top:0}.hero h2{font-size:32px}}
+</style>
+</head>
+<body>
+<div class="app">
+<header class="top">
+ <div class="brand"><div class="logo">F16</div><div><h1>F16 App Studio</h1><small>مساحة عملك لبناء التطبيقات</small></div></div>
+ <div class="status">● نسخة تجريبية تعمل</div>
+</header>
+<section class="hero">
+ <div class="eyebrow">YOUR CREATIVE WORKSPACE · 2026</div>
+ <h2>حوّل أفكارك إلى تطبيقات</h2>
+ <p>أنشئ مشروعاً، اكتب كود HTML، شاهد النتيجة مباشرة، واحفظ أو صدّر ملفاتك. هذه نسخة أولية محلية؛ مشاريعك محفوظة على هذا المتصفح.</p>
+</section>
+<div class="grid">
+ <div class="tile"><span class="ico">🎨</span><b>Design Studio</b><small>مساحة تطوير الواجهات والتصميم</small></div>
+ <div class="tile"><span class="ico">⌨️</span><b>Code Studio</b><small>محرر أكواد HTML وCSS وJavaScript</small></div>
+ <div class="tile"><span class="ico">👁️</span><b>Live Preview</b><small>معاينة نتيجة الكود داخل الاستوديو</small></div>
+ <div class="tile"><span class="ico">🧪</span><b>Testing Lab</b><small>تشغيل الصفحة ومراجعة النتيجة بصرياً</small></div>
+</div>
+<section class="panel">
+ <div class="panelhead"><h3>📁 مشاريعي</h3><button class="btn primary" id="newProject">＋ مشروع جديد</button></div>
+ <div id="projectList"></div>
+ <p class="note">يتم حفظ المشاريع في مساحة التخزين المحلية للمتصفح على هذا الجهاز. احفظ نسخة مصدّرة من ملفاتك بشكل دوري.</p>
+</section>
+<section class="panel">
+ <div class="panelhead"><h3>🛠️ مساحة العمل</h3><span class="muted" id="activeName">لا يوجد مشروع محدد</span></div>
+ <div class="tabs">
+  <button class="btn tab active" data-tab="editor">محرر الأكواد</button>
+  <button class="btn tab" data-tab="preview">المعاينة</button>
+ </div>
+ <div id="editorPane" style="margin-top:12px">
+  <textarea id="code" class="field" spellcheck="false" aria-label="محرر HTML" placeholder="اختر مشروعاً أو أنشئ مشروعاً جديداً..."></textarea>
+  <div class="row" style="margin-top:9px">
+   <button class="btn primary" id="run">▶ تشغيل ومعاينة</button>
+   <button class="btn" id="save">حفظ المشروع</button>
+   <button class="btn" id="download">تنزيل HTML</button>
+  </div>
+ </div>
+ <div id="previewPane" class="hidden" style="margin-top:12px">
+  <iframe id="preview" class="preview" sandbox="allow-scripts allow-forms"></iframe>
+  <p class="note">المعاينة تعمل داخل إطار معزول. لا تمنح كود المشاريع صلاحيات الوصول إلى ملفات جهازك.</p>
+ </div>
+</section>
+<section class="panel" id="aiCommandPanel">
+ <div class="panelhead"><h3>🤖 AI Command Center</h3><span class="muted">واجهة أوامر أولية</span></div>
+ <p class="note">اكتب التعديل الذي تريده بلغة طبيعية. حالياً يحفظ الاستوديو الأمر محلياً فقط؛ تنفيذ الأوامر آلياً يحتاج ربط محرك ذكاء اصطناعي وخدمة تنفيذ، ولم يتم ربطهما بعد.</p>
+ <textarea id="aiCommand" class="field" style="min-height:110px;direction:rtl;text-align:right" placeholder="مثال: غيّر لون الزر الرئيسي إلى البنفسجي، ولا تعدّل أي عنصر آخر..."></textarea>
+ <div class="row" style="margin-top:9px">
+  <button class="btn primary" id="saveAiCommand">حفظ الأمر</button>
+  <button class="btn" id="clearAiCommand">مسح</button>
+ </div>
+ <p class="note" id="aiCommandStatus" aria-live="polite">لم يُحفظ أمر بعد.</p>
+</section>
+<section class="panel">
+ <h3>📦 مركز التصدير</h3>
+ <p class="note">حالياً يمكنك تصدير مشروعك كملف HTML مستقل. تجهيز APK وIPA يحتاج مراحل بناء وتوقيع إضافية سنضيفها بعد اختبار بيئة العمل.</p>
+ <div class="row"><button class="btn" id="export">تصدير المشروع الحالي</button></div>
+</section>
+<div class="footer">F16 APP STUDIO · BUILD YOUR IDEAS</div>
+</div>
+<script>
+(function(){
+const starter='<!doctype html>\\n<html lang="ar" dir="rtl">\\n<head>\\n<meta charset="utf-8">\\n<meta name="viewport" content="width=device-width,initial-scale=1">\\n<title>تطبيقي الأول</title>\\n<style>body{font-family:Arial,sans-serif;background:#f5f1fa;padding:30px;text-align:center;color:#24152f}button{padding:12px 20px;border:0;border-radius:10px;background:#8b42c8;color:white}</style>\\n</head>\\n<body>\\n<h1>مرحباً بك في تطبيقي الأول</h1>\\n<p>هذه أول تجربة لك داخل F16 App Studio.</p>\\n<button onclick="alert(\\'الزر يعمل بنجاح!\\')">جرّب الزر</button>\\n</body>\\n</html>';
+let projects=[];let active=null;
+try{projects=JSON.parse(localStorage.getItem('f16_projects')||'[]')}catch(e){projects=[]}
+const $=id=>document.getElementById(id);
+function persist(){try{localStorage.setItem('f16_projects',JSON.stringify(projects));return true}catch(e){toast('تعذّر الحفظ في مساحة المتصفح');return false}}
+function toast(msg){let t=document.createElement('div');t.className='toast';t.textContent=msg;document.body.appendChild(t);setTimeout(()=>t.remove(),2300)}
+function render(){const list=$('projectList');list.innerHTML='';if(!projects.length){list.innerHTML='<p class="muted">لا توجد مشاريع بعد. اضغط «مشروع جديد» للبدء.</p>'}projects.forEach(p=>{let el=document.createElement('div');el.className='project';let info=document.createElement('div');let name=document.createElement('strong');name.textContent=p.name;let date=document.createElement('small');date.textContent='مشروع HTML · '+new Date(p.updated).toLocaleDateString('ar');info.append(name,date);let b=document.createElement('button');b.className='btn';b.textContent=p.id===active?'مفتوح':'فتح';b.onclick=()=>openProject(p.id);el.append(info,b);list.append(el)});let p=projects.find(x=>x.id===active);$('activeName').textContent=p?p.name:'لا يوجد مشروع محدد'}
+function openProject(id){active=id;let p=projects.find(x=>x.id===id);if(!p)return;$('code').value=p.code;render();run();toast('تم فتح المشروع')}
+function create(){let name=prompt('اكتب اسم المشروع:','مشروعي الجديد');if(!name||!name.trim())return;let p={id:String(Date.now()),name:name.trim(),code:starter,updated:Date.now()};projects.unshift(p);active=p.id;persist();$('code').value=p.code;render();run();toast('تم إنشاء المشروع')}
+function save(){let p=projects.find(x=>x.id===active);if(!p){toast('أنشئ مشروعاً أولاً');return}p.code=$('code').value;p.updated=Date.now();persist();render();toast('تم حفظ المشروع')}
+function run(){let code=$('code').value;if(!code.trim()){toast('اكتب كوداً أولاً');return}$('preview').srcdoc=code;document.querySelector('[data-tab="preview"]').click()}
+function download(){let code=$('code').value;if(!code.trim()){toast('لا يوجد كود للتصدير');return}let blob=new Blob([code],{type:'text/html;charset=utf-8'});let url=URL.createObjectURL(blob);let a=document.createElement('a');a.href=url;a.download=((projects.find(x=>x.id===active)||{}).name||'f16-app').replace(/[^\\w\\u0600-\\u06FF-]/g,'_')+'.html';document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),1000);toast('تم تجهيز ملف HTML')}
+$('saveAiCommand').onclick=()=>{try{localStorage.setItem('f16_ai_command',$('aiCommand').value);$('aiCommandStatus').textContent='تم حفظ الأمر محلياً. لم يتم تنفيذه آلياً.';toast('تم حفظ الأمر')}catch(e){$('aiCommandStatus').textContent='تعذّر حفظ الأمر في هذا المتصفح'}};
+$('clearAiCommand').onclick=()=>{$('aiCommand').value='';try{localStorage.removeItem('f16_ai_command')}catch(e){}$('aiCommandStatus').textContent='تم مسح الأمر المحفوظ'};
+try{$('aiCommand').value=localStorage.getItem('f16_ai_command')||''}catch(e){}
+$('newProject').onclick=create;$('save').onclick=save;$('run').onclick=run;$('download').onclick=download;$('export').onclick=download;
+document.querySelectorAll('.tab').forEach(t=>t.onclick=()=>{document.querySelectorAll('.tab').forEach(x=>x.classList.toggle('active',x===t));$('editorPane').classList.toggle('hidden',t.dataset.tab!=='editor');$('previewPane').classList.toggle('hidden',t.dataset.tab!=='preview')});
+$('code').addEventListener('input',()=>{let p=projects.find(x=>x.id===active);if(p){p.code=$('code').value;p.updated=Date.now();persist();render()}});
+render();if(projects.length)openProject(projects[0].id);else{$('code').value=starter}
+})();
+</script>
+</body>
+</html>
